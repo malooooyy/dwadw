@@ -19,7 +19,7 @@
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, SFMono-Regular, Menlo, Monaco, monospace;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
       padding: 1.5rem;
       max-width: 850px;
       margin: 0 auto;
@@ -35,21 +35,10 @@
       align-items: center;
     }
 
-    .brand {
-      font-weight: 900;
-      font-size: 1.2rem;
-      letter-spacing: -0.5px;
-      text-transform: uppercase;
-    }
+    .brand { font-weight: 900; font-size: 1.2rem; text-transform: uppercase; }
+    .sub-brand { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.5px; }
 
-    .sub-brand {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-    }
-
-    /* Закрепленный главный плеер */
+    /* Закрепленный плеер */
     .player-box {
       position: sticky;
       top: 1rem;
@@ -80,69 +69,30 @@
       margin-bottom: 0.2rem;
     }
 
-    .info h2 {
-      font-size: 1rem;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 450px;
-    }
-
-    .info p {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      margin-bottom: 0.8rem;
-    }
+    .info h2 { font-size: 1rem; font-weight: 700; }
+    .info p { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.8rem; }
 
     .status-tag {
       font-size: 0.65rem;
       text-transform: uppercase;
-      letter-spacing: 1px;
       padding: 2px 6px;
       background: #222;
       color: #aaa;
       border: 1px solid #333;
     }
 
-    .status-tag.playing {
-      background: var(--accent);
-      color: #000;
-      font-weight: bold;
-    }
-
-    #player-container {
-      width: 100%;
-      min-height: 40px;
-    }
+    .status-tag.playing { background: var(--accent); color: #000; font-weight: bold; }
 
     audio {
       width: 100%;
       height: 36px;
       outline: none;
+      filter: invert(100%) hue-rotate(180deg);
     }
 
-    iframe {
-      width: 100%;
-      height: 45px;
-      border: none;
-      filter: invert(90%) hue-rotate(180deg); /* Темная тема для фрейма */
-    }
-
-    /* Карточки сетов */
-    .section-label {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      margin-bottom: 1rem;
-    }
-
-    .grid {
-      display: flex;
-      flex-direction: column;
-      gap: 0.8rem;
-    }
+    /* Карточки */
+    .section-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 1rem; }
+    .grid { display: flex; flex-direction: column; gap: 0.8rem; }
 
     .card {
       background: var(--card-bg);
@@ -151,42 +101,11 @@
       display: flex;
       flex-direction: column;
       gap: 0.8rem;
-      transition: border-color 0.2s ease;
     }
 
-    .card:hover {
-      border-color: #444;
-    }
-
-    .card-main {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .card-left {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .thumb {
-      width: 48px;
-      height: 48px;
-      object-fit: cover;
-      border: 1px solid var(--border);
-    }
-
-    .card-info h3 {
-      font-size: 0.95rem;
-      font-weight: 600;
-      margin-bottom: 0.1rem;
-    }
-
-    .card-info p {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
+    .card-main { display: flex; justify-content: space-between; align-items: center; }
+    .card-left { display: flex; align-items: center; gap: 1rem; }
+    .thumb { width: 48px; height: 48px; object-fit: cover; border: 1px solid var(--border); }
 
     .play-btn {
       background: var(--accent);
@@ -198,55 +117,13 @@
       font-family: inherit;
       cursor: pointer;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
-      transition: background 0.2s ease, transform 0.1s ease;
     }
 
     .play-btn:hover { background: #e0e0e0; }
-    .play-btn:active { transform: scale(0.97); }
 
-    /* Выпадающий треклист */
-    details {
-      border-top: 1px dashed var(--border);
-      padding-top: 0.6rem;
-      margin-top: 0.2rem;
-    }
-
-    summary {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      cursor: pointer;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      user-select: none;
-    }
-
-    summary:hover { color: var(--text); }
-
-    .tracklist {
-      margin-top: 0.6rem;
-      list-style: none;
-      font-size: 0.8rem;
-      color: #bbb;
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-      padding-left: 0.5rem;
-    }
-
-    .tracklist li span {
-      color: var(--text-muted);
-      margin-right: 0.4rem;
-    }
-
-    @media (max-width: 600px) {
-      body { padding: 1rem; }
-      .player-box { grid-template-columns: 1fr; text-align: center; }
-      .cover-art { margin: 0 auto; }
-      .info-header { flex-direction: column; align-items: center; gap: 0.3rem; }
-      .card-main { flex-direction: column; gap: 1rem; align-items: flex-start; }
-      .play-btn { width: 100%; }
-    }
+    details { border-top: 1px dashed var(--border); padding-top: 0.6rem; }
+    summary { font-size: 0.75rem; color: var(--text-muted); cursor: pointer; text-transform: uppercase; }
+    .tracklist { margin-top: 0.6rem; list-style: none; font-size: 0.8rem; color: #bbb; display: flex; flex-direction: column; gap: 0.25rem; }
   </style>
 </head>
 <body>
@@ -256,7 +133,7 @@
     <div class="sub-brand">NTS ARCHIVE</div>
   </header>
 
-  <!-- Закрепленный плеер -->
+  <!-- Плеер -->
   <div class="player-box">
     <img id="cover" class="cover-art" src="https://via.placeholder.com/80/1e1e1e/777777?text=SELECT" alt="Cover">
     <div class="info">
@@ -265,9 +142,7 @@
         <span id="status" class="status-tag">OFFLINE</span>
       </div>
       <p id="date">—</p>
-      <div id="player-container">
-        <audio id="audio" controls src=""></audio>
-      </div>
+      <audio id="audio" controls src=""></audio>
     </div>
   </div>
 
@@ -279,25 +154,24 @@
     <div class="card">
       <div class="card-main">
         <div class="card-left">
-          <img class="thumb" src="https://via.placeholder.com/48/222222/ffffff?text=EXP1" alt="Cover">
+          <img class="thumb" src="https://via.placeholder.com/48/222222/ffffff?text=NTS" alt="Cover">
           <div class="card-info">
-            <h3>EXPERIMENTAL SET #1</h3>
-            <p>23.07.2026 / Drive Stream</p>
+            <h3>Solid State Survivor — Angelin Heavy Syrup Special</h3>
+            <p>22.07.2026 / Dropbox Stream</p>
           </div>
         </div>
-        <button class="play-btn" onclick="playSet(
-          'EXPERIMENTAL SET #1', 
-          '23.07.2026', 
-          'https://via.placeholder.com/80/222222/ffffff?text=EXP1', 
-          '1fNff1SdM1jnvOu20KI7Ud_LSmoPRQT7l'
+        <button class="play-btn" onclick="playShow(
+          'Solid State Survivor — Angelin Heavy Syrup Special', 
+          '22.07.2026', 
+          'https://via.placeholder.com/80/222222/ffffff?text=NTS', 
+          'https://www.dropbox.com/scl/fi/rs9dnnapnwfrz3ypqcspl/NTS-Latest-Solid-State-Survivor-Angelin-Heavy-Syrup-Special-220726.mp3?rlkey=imwfgzb1xt3thwi9bua9snqbq&st=xbg7jkvz&dl=0'
         )">PLAY</button>
       </div>
 
       <details>
         <summary>Tracklist</summary>
         <ul class="tracklist">
-          <li><span>01.</span> Track 1</li>
-          <li><span>02.</span> Track 2</li>
+          <li><span>01.</span> Angelin Heavy Syrup Special</li>
         </ul>
       </details>
     </div>
@@ -305,22 +179,33 @@
   </div>
 
   <script>
+    const audio = document.getElementById('audio');
     const titleEl = document.getElementById('title');
     const dateEl = document.getElementById('date');
     const coverEl = document.getElementById('cover');
     const statusEl = document.getElementById('status');
-    const playerContainer = document.getElementById('player-container');
 
-    function playSet(title, date, coverUrl, fileId) {
+    function playShow(title, date, coverUrl, audioUrl) {
       titleEl.innerText = title;
       dateEl.innerText = date;
       coverEl.src = coverUrl;
+
+      // Авто-замена ссылки из Dropbox на прямую потоковую (raw=1)
+      let directUrl = audioUrl.replace('dl=0', 'raw=1');
+
+      audio.src = directUrl;
+      audio.play();
+    }
+
+    audio.addEventListener('play', () => {
       statusEl.innerText = 'PLAYING';
       statusEl.className = 'status-tag playing';
+    });
 
-      // Вставляем надежный iFrame плеер Google Диска
-      playerContainer.innerHTML = `<iframe src="https://drive.google.com/file/d/${fileId}/preview" allow="autoplay"></iframe>`;
-    }
+    audio.addEventListener('pause', () => {
+      statusEl.innerText = 'PAUSED';
+      statusEl.className = 'status-tag';
+    });
   </script>
 </body>
 </html>
